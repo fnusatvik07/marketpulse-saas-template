@@ -18,8 +18,12 @@ Frontend (frontend/):
   every backend call.
 
 Backend (backend/app/):
-- Implement security.py verify_jwt(token): validate the Supabase JWT using JWT_SECRET
-  (Supabase project JWT secret, HS256) and return the user id (sub) and email.
+- Implement security.py verify_jwt(token): validate the Supabase user token and return the
+  user id (sub) and email. IMPORTANT: modern Supabase signs user access tokens with
+  ASYMMETRIC keys (ES256), so verify against the project's JWKS endpoint
+  (GET {SUPABASE_URL}/auth/v1/.well-known/jwks.json, sent with the apikey header) using
+  jwt.PyJWKClient — NOT the legacy HS256 SUPABASE_JWT_SECRET. Requires PyJWT[crypto].
+  Use audience="authenticated".
 - Add a FastAPI dependency get_current_user that reads the Bearer token, verifies it, and
   returns the user; 401 on failure.
 - Add a dependency get_current_tenant that loads (or lazily creates on first login) the
