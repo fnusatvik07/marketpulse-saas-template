@@ -89,6 +89,22 @@ free" is just the `plan` column — no Stripe needed to show the mechanism.
 `plan='pro'`, quota 1000 → calls work again. Then `select plan, daily_quota from tenants` —
 **one value flipped.** In production a Stripe webhook calls `POST /me/plan` instead of the button.
 
+## Level 8-9 — Deploy the frontend + the real agent  ✅
+**Frontend deploy:** `frontend/Dockerfile` (Vite build → nginx on :8080), a `deploy-web` job in
+`deploy.yml` deploys a second Cloud Run service **marketpulse-web** with `VITE_*` baked in at
+build time. Live: `https://marketpulse-web-ksfsz3ypwa-uc.a.run.app`.
+**The agent:** ported the marketpulse agent to `backend/app/agent/` (config, `oxylabs_client.py`,
+`tools.py` (4 tools), fixtures, `extract.py`). `POST /v1/extract {query}` runs a LangGraph ReAct
+agent (`create_react_agent` + ChatOpenAI), key-authed + rate-limited. **Mock mode** (saved
+fixtures) when no Oxylabs creds — works with just the OpenAI key. Prompt/tool docstrings from
+`reference/marketpulse_prompts.md`.
+**Signup fix:** Supabase requires email confirmation by default, so browser signups couldn't log
+in. Added `POST /auth/signup` (service-role admin create with `email_confirm=true`) → immediate
+sign-in. Login page gained a **confirm-password** field + **Show/Hide** toggle.
+**Demo:** `curl -X POST -H "X-API-Key: KEY" -d '{"query":"top wireless earbuds under 1500"}'
+<api>/v1/extract` → returns an answer + structured products. Add Oxylabs creds (GitHub secrets
+`OXYLABS_USERNAME`/`PASSWORD`) to go from mock → live Amazon scraping.
+
 ---
 
 ## The two auth planes (the core lesson)
