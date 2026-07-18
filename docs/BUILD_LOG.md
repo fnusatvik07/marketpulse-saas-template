@@ -65,7 +65,7 @@ system); stripped the agent screens, kept the design + API-client pattern.
 JWT to every call), `App.jsx` (auth gate + nav), `components/{Login,Sidebar,Overview,ApiKeys}.jsx`,
 `saas.css`. Config via `VITE_*` env vars.
 **Verified in a real browser:** sign in as `student1@example.com` → Overview shows the tenant
-(`student1's workspace`, free, quota 100) → API Keys lists keys with last-used times → create a
+(`student1's workspace`, free, quota 5) → API Keys lists keys with last-used times → create a
 key shows it **once** with a copy button. All live against the Cloud Run backend + Supabase.
 **Run it:** `cd frontend && npm install && npm run dev` → http://localhost:3000
 **Not yet deployed** (runs locally against the cloud API). Deploy = a static build behind

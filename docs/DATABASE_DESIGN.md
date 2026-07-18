@@ -23,7 +23,7 @@ public.api_keys    public.usage_logs   ← keys they mint, and every API call
 | `owner_id` | uuid → `auth.users(id)` | which logged-in user owns it |
 | `name` | text | display name ("student1's workspace") |
 | `plan` | text = `free` | for future paid tiers |
-| `daily_quota` | int = `100` | max API calls/day — protects our upstream cost |
+| `daily_quota` | int = `5` | max API calls/day — protects our upstream cost |
 | `created_at` | timestamptz | — |
 
 **Teaching point:** `owner_id` is a **foreign key to `auth.users`**. This is why a fake

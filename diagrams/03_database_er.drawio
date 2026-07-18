@@ -1,0 +1,42 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="Database ER" id="dber">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="700" math="0" shadow="0" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Database Design — Supabase Postgres" style="text;html=1;fontSize=26;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48" y="26" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="🔒 Row-Level Security ON for every table · tenancy scoped by owner_id / tenant_id" style="text;html=1;fontSize=14;fontStyle=1;fontColor=#475569;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48" y="64" width="820" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="users" value="🧑  &lt;b&gt;auth.users&lt;/b&gt;  (Supabase-managed)&lt;br&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt;  id : uuid&lt;br&gt;email : text&lt;br&gt;encrypted_password&lt;br&gt;email_confirmed_at : timestamptz" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=3;fontSize=13;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="130" width="290" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tenants" value="🏢  &lt;b&gt;public.tenants&lt;/b&gt;  (customer workspace)&lt;br&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt;  id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;  owner_id → auth.users  (UNIQUE)&lt;br&gt;name : text&lt;br&gt;plan : text  (free | pro)&lt;br&gt;daily_quota : int  (free=5, pro=1000)&lt;br&gt;created_at : timestamptz" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=3;fontSize=13;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="120" width="330" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="keys" value="🔑  &lt;b&gt;public.api_keys&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt;  id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;  tenant_id → tenants&lt;br&gt;name : text&lt;br&gt;key_prefix : text  (shown in UI)&lt;br&gt;key_hash : text  (sha256 — never the raw key)&lt;br&gt;last_used_at : timestamptz&lt;br&gt;revoked : boolean&lt;br&gt;created_at : timestamptz" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=3;fontSize=13;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="90" width="320" height="215" as="geometry" />
+        </mxCell>
+
+        <mxCell id="usage" value="📊  &lt;b&gt;public.usage_logs&lt;/b&gt;  (one row per API call)&lt;br&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt;  id : bigint&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;  tenant_id → tenants&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;  api_key_id → api_keys  (nullable)&lt;br&gt;endpoint : text&lt;br&gt;status_code : int  (200 | 429 …)&lt;br&gt;created_at : timestamptz" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=3;fontSize=13;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="390" width="330" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fn" value="⚙️  &lt;b&gt;usage_today(tenant)&lt;/b&gt;&lt;br&gt;&lt;br&gt;SQL function → count of usage_logs&lt;br&gt;since midnight UTC.&lt;br&gt;Used by the rate limiter." style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontSize=13;fontColor=#334155;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="390" width="300" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r1" value="owns  1 : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#4C1D95;endArrow=ERmany;startArrow=ERone;strokeColor=#7C3AED;strokeWidth=2;" edge="1" parent="1" source="users" target="tenants"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r2" value="1 : many" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#064E3B;endArrow=ERmany;startArrow=ERone;strokeColor=#059669;strokeWidth=2;" edge="1" parent="1" source="tenants" target="keys"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r3" value="1 : many" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#312E81;endArrow=ERmany;startArrow=ERone;strokeColor=#4F46E5;strokeWidth=2;" edge="1" parent="1" source="tenants" target="usage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r4" value="1 : many (nullable)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#064E3B;endArrow=ERmany;startArrow=ERzeroToOne;strokeColor=#059669;strokeWidth=2;" edge="1" parent="1" source="keys" target="usage"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

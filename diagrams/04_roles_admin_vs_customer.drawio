@@ -1,0 +1,38 @@
+<mxfile host="app.diagrams.net" version="24.0.0">
+  <diagram name="Roles" id="roles">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="760" math="0" shadow="0" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Role-Based Views — Customer vs Admin" style="text;html=1;fontSize=26;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48" y="26" width="760" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="login" value="🔑&#10;&lt;b&gt;User logs in → JWT&lt;/b&gt;&#10;Frontend calls GET /me" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=2;fontSize=15;fontColor=#0F172A;align=center;verticalAlign=middle;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="96" width="270" height="86" as="geometry" />
+        </mxCell>
+
+        <mxCell id="decision" value="⚖️&#10;&lt;b&gt;email ∈ ADMIN_EMAILS ?&lt;/b&gt;&#10;get_current_admin" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=3;fontSize=14;fontColor=#7C2D12;align=center;verticalAlign=middle;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="220" width="290" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="customer" value="🧑  &lt;b&gt;CUSTOMER&lt;/b&gt;  (is_admin = false)&lt;br&gt;&lt;br&gt;Tabs: Overview · Playground · API Keys · API&lt;br&gt;&lt;br&gt;&lt;b&gt;Sees only their own tenant&lt;/b&gt;&lt;br&gt;• GET /me/tenant, /me/usage&lt;br&gt;• /api-keys  (their keys)&lt;br&gt;• POST /me/plan  (self-serve upgrade)&lt;br&gt;&lt;br&gt;❌  /admin/*  →  403 Forbidden" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=3;fontSize=14;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="400" width="400" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="admin" value="🛡️  &lt;b&gt;ADMIN&lt;/b&gt;  (email ∈ ADMIN_EMAILS)&lt;br&gt;&lt;br&gt;Everything a customer has  +  the &lt;b&gt;Admin&lt;/b&gt; tab&lt;br&gt;&lt;br&gt;&lt;b&gt;Sees ALL tenants&lt;/b&gt;  (service-role, bypasses RLS)&lt;br&gt;• GET /admin/tenants  (all customers)&lt;br&gt;• GET /admin/stats  (totals)&lt;br&gt;• POST /admin/tenants/{id}/plan&lt;br&gt;   →  upgrade / downgrade ANYONE" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#E11D48;strokeWidth=3;fontSize=14;fontColor=#0F172A;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="400" width="400" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="enforce" value="🔒  &lt;b&gt;How isolation is enforced&lt;/b&gt;   —   Admin check: get_current_admin() compares the JWT email to ADMIN_EMAILS.   ·   Customer isolation: Postgres RLS (owner_id = auth.uid()) + explicit tenant_id scoping in SQL.   ·   Admin cross-tenant reads use the service-role connection (RLS bypassed on purpose)." style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=14;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="678" width="1030" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ed1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#94A3B8;strokeWidth=3;" edge="1" parent="1" source="login" target="decision"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed2" value="NO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=14;fontStyle=1;fontColor=#064E3B;endArrow=block;strokeColor=#059669;strokeWidth=3;" edge="1" parent="1" source="decision" target="customer"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed3" value="YES" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=14;fontStyle=1;fontColor=#881337;endArrow=block;strokeColor=#E11D48;strokeWidth=3;" edge="1" parent="1" source="decision" target="admin"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
