@@ -24,6 +24,13 @@ def my_usage(tenant: dict = Depends(get_current_tenant)):
     return {"used": used, "limit": tenant["daily_quota"], "plan": tenant["plan"]}
 
 
+@router.get("/me/usage/series")
+def my_usage_series(tenant: dict = Depends(get_current_tenant)):
+    """Per-day usage for the last 14 days."""
+    with db.pool.connection() as conn:
+        return usage_svc.usage_series(conn, tenant["id"], days=14)
+
+
 @router.post("/me/plan", response_model=Tenant)
 def change_plan(body: PlanUpdate, tenant: dict = Depends(get_current_tenant)):
     """Demo 'upgrade/downgrade': flip the plan (and its quota). In production a

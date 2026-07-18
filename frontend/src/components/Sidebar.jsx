@@ -1,6 +1,7 @@
 export default function Sidebar({ page, setPage, email, onSignOut }) {
   const items = [
     ['overview', 'Overview'],
+    ['playground', 'Playground'],
     ['api-keys', 'API Keys'],
     ['developer', 'API'],
   ]

@@ -28,8 +28,21 @@ export const api = {
     req('/auth/signup', { method: 'POST', body: JSON.stringify({ email, password }) }),
   tenant: () => req('/me/tenant'),
   usage: () => req('/me/usage'),
+  usageSeries: () => req('/me/usage/series'),
   setPlan: (plan) => req('/me/plan', { method: 'POST', body: JSON.stringify({ plan }) }),
   listKeys: () => req('/api-keys'),
   createKey: (name) => req('/api-keys', { method: 'POST', body: JSON.stringify({ name }) }),
   revokeKey: (id) => req(`/api-keys/${id}`, { method: 'DELETE' }),
+}
+
+// The public API call — authenticated with an API KEY (not the JWT), so it
+// consumes the tenant's daily quota just like a real customer request.
+export async function runExtract(apiKey, query, marketplace) {
+  const res = await fetch(`${BASE}/v1/extract`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-API-Key': apiKey },
+    body: JSON.stringify({ query, marketplace }),
+  })
+  const body = await res.json().catch(() => ({}))
+  return { status: res.status, body }
 }

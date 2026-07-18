@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar.jsx'
 import Overview from './components/Overview.jsx'
 import ApiKeys from './components/ApiKeys.jsx'
 import Developer from './components/Developer.jsx'
+import Playground from './components/Playground.jsx'
 
 export default function App() {
   const [session, setSession] = useState(null)
@@ -33,6 +34,7 @@ export default function App() {
       />
       <main className="content">
         {page === 'overview' && <Overview />}
+        {page === 'playground' && <Playground />}
         {page === 'api-keys' && <ApiKeys />}
         {page === 'developer' && <Developer />}
       </main>

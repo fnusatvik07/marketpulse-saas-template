@@ -4,15 +4,17 @@ import { api } from '../api'
 export default function Overview() {
   const [tenant, setTenant] = useState(null)
   const [usage, setUsage] = useState(null)
+  const [series, setSeries] = useState([])
   const [error, setError] = useState('')
   const [showPay, setShowPay] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const load = async () => {
     try {
-      const [t, u] = await Promise.all([api.tenant(), api.usage()])
+      const [t, u, s] = await Promise.all([api.tenant(), api.usage(), api.usageSeries()])
       setTenant(t)
       setUsage(u)
+      setSeries(s)
     } catch (e) {
       setError(e.message)
     }
@@ -62,6 +64,23 @@ export default function Overview() {
           <div className="usage-bar"><span className={over ? 'over' : ''} style={{ width: pct + '%' }} /></div>
         </div>
       </div>
+
+      {series.length > 0 && (
+        <div className="chart-card">
+          <div className="stat-label">Requests · last 14 days</div>
+          <div className="bars">
+            {(() => {
+              const max = Math.max(1, ...series.map((d) => d.count))
+              return series.map((d, i) => (
+                <div key={i} className="bar-wrap" title={`${d.day}: ${d.count} calls`}>
+                  <div className="bar" style={{ height: Math.round((d.count / max) * 100) + '%' }} />
+                  <div className="bar-day">{d.day.slice(5)}</div>
+                </div>
+              ))
+            })()}
+          </div>
+        </div>
+      )}
 
       {!isPro ? (
         <div className="upsell">

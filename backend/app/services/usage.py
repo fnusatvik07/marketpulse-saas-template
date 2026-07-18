@@ -10,6 +10,27 @@ def usage_today(conn: Connection, tenant_id: str) -> int:
         return cur.fetchone()["n"]
 
 
+def usage_series(conn: Connection, tenant_id: str, days: int = 14) -> list[dict]:
+    """Per-day call counts for the last `days` days (for the dashboard chart)."""
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            select to_char(d::date, 'YYYY-MM-DD') as day, coalesce(c.n, 0) as count
+            from generate_series(current_date - (%s - 1) * interval '1 day',
+                                 current_date, interval '1 day') d
+            left join (
+                select created_at::date as day, count(*) n
+                from public.usage_logs
+                where tenant_id = %s
+                group by 1
+            ) c on c.day = d::date
+            order by d
+            """,
+            (days, tenant_id),
+        )
+        return cur.fetchall()
+
+
 def log_usage(
     conn: Connection,
     tenant_id: str,
