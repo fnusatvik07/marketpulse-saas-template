@@ -73,6 +73,22 @@ nginx on Cloud Run, or a static host — a later step.
 **Demo:** log in on screen; open devtools Network to show the `Authorization: Bearer` JWT on
 `/me/tenant` and `/api-keys`.
 
+## Level 7 — Rate limiting, usage metering & demo billing  ✅
+**Prompt:** [`../prompts/07_rate_limiting_and_usage.md`](../prompts/07_rate_limiting_and_usage.md).
+**Built:** `services/usage.py` (log every call, `usage_today`), `security.py::enforce_rate_limit`
+(guards `/v1/*`, returns **429** over quota, logs both 200 and 429), `GET /me/usage`,
+`POST /me/plan` (demo upgrade). Free quota lowered to **5/day** (`0002_free_quota_5.sql`);
+plan→quota map in `services/tenants.py` (`free`=5, `pro`=1000).
+**Dashboard:** Overview shows a **plan badge**, **usage bar**, and an **Upgrade → Pay → Pro**
+modal (no real charge — clicking Pay calls `POST /me/plan`). A **Downgrade to Free** link resets
+the demo.
+**The economics (teach this):** the platform's OpenAI/Oxylabs keys are ours; every customer
+call spends *our* upstream credits, so `daily_quota` (set by `plan`) caps that spend. "Paid vs
+free" is just the `plan` column — no Stripe needed to show the mechanism.
+**Demo:** as Free, fire 6 calls to `/v1/whoami` → 6th is **429**. Click **Upgrade → Pay** →
+`plan='pro'`, quota 1000 → calls work again. Then `select plan, daily_quota from tenants` —
+**one value flipped.** In production a Stripe webhook calls `POST /me/plan` instead of the button.
+
 ---
 
 ## The two auth planes (the core lesson)
