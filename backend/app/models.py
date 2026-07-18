@@ -17,3 +17,20 @@ class Tenant(BaseModel):
 class User(BaseModel):
     id: str
     email: str | None = None
+
+
+class ApiKeyCreate(BaseModel):
+    name: str
+
+
+class ApiKeyOut(BaseModel):
+    id: UUID
+    name: str
+    key_prefix: str
+    last_used_at: datetime | None = None
+    revoked: bool
+    created_at: datetime
+
+
+class ApiKeyCreated(ApiKeyOut):
+    key: str  # the raw key, returned exactly once at creation

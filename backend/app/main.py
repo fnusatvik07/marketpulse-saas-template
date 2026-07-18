@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import db
-from .routers import health, tenants
+from .routers import api_keys, health, tenants, v1
 
 
 @asynccontextmanager
@@ -34,3 +34,5 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(tenants.router)
+app.include_router(api_keys.router)
+app.include_router(v1.router)

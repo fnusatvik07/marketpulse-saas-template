@@ -13,6 +13,15 @@ def get_by_owner(conn: Connection, owner_id: str) -> dict | None:
         return cur.fetchone()
 
 
+def get_by_id(conn: Connection, tenant_id: str) -> dict | None:
+    with conn.cursor() as cur:
+        cur.execute(
+            f"select {_COLUMNS} from public.tenants where id = %s",
+            (tenant_id,),
+        )
+        return cur.fetchone()
+
+
 def create(conn: Connection, owner_id: str, name: str) -> dict:
     with conn.cursor() as cur:
         cur.execute(

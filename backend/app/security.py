@@ -16,6 +16,7 @@ from fastapi import Depends, Header, HTTPException
 
 from . import db
 from .config import settings
+from .services import api_keys as apikey_svc
 from .services import tenants as tenant_svc
 
 
@@ -56,3 +57,23 @@ def get_current_tenant(user: dict = Depends(get_current_user)) -> dict:
             name = (user.get("email") or "New user").split("@")[0] + "'s workspace"
             tenant = tenant_svc.create(conn, owner_id=user["id"], name=name)
         return tenant
+
+
+# --- Auth plane #2: machines authenticate with an API key -------------------
+def require_api_key(
+    authorization: str | None = Header(default=None),
+    x_api_key: str | None = Header(default=None),
+) -> str:
+    """FastAPI dependency for the public API. Accepts the key via the
+    `X-API-Key` header or `Authorization: Bearer mp_live_...`. Returns the
+    tenant_id that owns the key, or 401."""
+    raw = x_api_key
+    if not raw and authorization and authorization.lower().startswith("bearer "):
+        raw = authorization.split(" ", 1)[1]
+    if not raw:
+        raise HTTPException(status_code=401, detail="Missing API key")
+    with db.pool.connection() as conn:
+        tenant_id = apikey_svc.verify_key(conn, raw)
+    if tenant_id is None:
+        raise HTTPException(status_code=401, detail="Invalid or revoked API key")
+    return tenant_id
