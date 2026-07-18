@@ -1,0 +1,49 @@
+name: Deploy to Cloud Run
+
+# Every push to main builds the backend image and deploys it to Cloud Run.
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Get the code.
+      - uses: actions/checkout@v4
+
+      # 2. Authenticate to Google Cloud using the service-account key stored in
+      #    the GitHub secret GCP_SA_KEY (the only real secret in this pipeline).
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      # 3. Install the gcloud CLI on the runner.
+      - uses: google-github-actions/setup-gcloud@v2
+
+      # 4. Let Docker push to our Artifact Registry region.
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ secrets.GCP_REGION }}-docker.pkg.dev --quiet
+
+      # 5. Build the backend image, tagged with the commit SHA, and push it.
+      - name: Build & push image
+        run: |
+          IMAGE="${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_AR_REPO }}/${{ secrets.GCP_SERVICE }}:${{ github.sha }}"
+          docker build -t "$IMAGE" ./backend
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+
+      # 6. Deploy that image to Cloud Run and allow public (unauthenticated) access.
+      - name: Deploy to Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ secrets.GCP_SERVICE }}
+          region: ${{ secrets.GCP_REGION }}
+          image: ${{ env.IMAGE }}
+          flags: --allow-unauthenticated
+
+      # 7. Print the public URL so we can click it from the Actions log.
+      - name: Show URL
+        run: echo "Deployed to ${{ steps.deploy.outputs.url }}"

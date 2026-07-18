@@ -1,0 +1,38 @@
+# ---- Secrets (NEVER commit these) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+key.json
+gcp-key*.json
+
+# ---- Python / FastAPI ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# ---- Node / React ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ---- Editors / OS ----
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ---- Supabase local ----
+supabase/.branches/
+supabase/.temp/
