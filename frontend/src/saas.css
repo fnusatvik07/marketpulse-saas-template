@@ -14,7 +14,10 @@
 }
 
 /* ---------- App shell ---------- */
-.app { display: flex; min-height: 100vh; background: var(--bg); }
+/* height:100vh + content overflow makes the CONTENT pane scroll (the base
+   marketpulse styles.css sets body{overflow:hidden}, which was clipping pages). */
+.app { display: flex; height: 100vh; overflow: hidden; background: var(--bg); }
+.sidebar { height: 100vh; }
 
 .sidebar {
   width: 240px; flex-shrink: 0; background: var(--sidebar-bg); color: #e7e8ec;
@@ -181,3 +184,11 @@
 .pg-answer th { background: #f6f7f9; }
 .pg-answer code { background: #eef0f4; padding: 2px 5px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
 .pg-answer h1, .pg-answer h2, .pg-answer h3 { font-family: 'Fraunces', serif; }
+
+/* ---------- Admin ---------- */
+.nav-item.admin { margin-top: 8px; color: #fca5a5; }
+.nav-item.admin.active { background: #b91c1c; color: #fff; }
+.admin-stats { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-bottom: 24px; }
+.admin-table { margin-top: 8px; }
+.admin-table td { vertical-align: middle; }
+.key-usage { display: inline-block; min-width: 24px; text-align: center; background: #eef0f4; color: #4b5563; border-radius: 6px; padding: 2px 8px; font-weight: 600; font-size: 12px; }

@@ -2,12 +2,20 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from .. import db
-from ..models import PlanUpdate, Tenant, UsageOut
-from ..security import get_current_tenant
+from ..config import settings
+from ..models import MeOut, PlanUpdate, Tenant, UsageOut
+from ..security import get_current_tenant, get_current_user
 from ..services import tenants as tenant_svc
 from ..services import usage as usage_svc
 
 router = APIRouter(tags=["tenant"])
+
+
+@router.get("/me", response_model=MeOut)
+def me(user: dict = Depends(get_current_user)):
+    """The logged-in user's identity + whether they're an admin (drives the UI)."""
+    email = user.get("email")
+    return {"email": email, "is_admin": (email or "").lower() in settings.admin_email_set}
 
 
 @router.get("/me/tenant", response_model=Tenant)

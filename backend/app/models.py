@@ -30,6 +30,7 @@ class ApiKeyOut(BaseModel):
     last_used_at: datetime | None = None
     revoked: bool
     created_at: datetime
+    used_today: int = 0
 
 
 class ApiKeyCreated(ApiKeyOut):
@@ -54,3 +55,19 @@ class SignupRequest(BaseModel):
 class ExtractRequest(BaseModel):
     query: str
     marketplace: str = "in"
+
+
+class MeOut(BaseModel):
+    email: str | None = None
+    is_admin: bool = False
+
+
+class AdminTenant(BaseModel):
+    id: UUID
+    name: str
+    plan: str
+    daily_quota: int
+    created_at: datetime
+    owner_email: str | None = None
+    used_today: int
+    active_keys: int

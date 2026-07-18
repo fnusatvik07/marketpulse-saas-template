@@ -53,6 +53,11 @@ jobs:
             OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
             OXYLABS_USERNAME=${{ secrets.OXYLABS_USERNAME }}
             OXYLABS_PASSWORD=${{ secrets.OXYLABS_PASSWORD }}
+            LANGSMITH_TRACING=${{ secrets.LANGSMITH_TRACING }}
+            LANGSMITH_ENDPOINT=${{ secrets.LANGSMITH_ENDPOINT }}
+            LANGSMITH_API_KEY=${{ secrets.LANGSMITH_API_KEY }}
+            LANGSMITH_PROJECT=${{ secrets.LANGSMITH_PROJECT }}
+            ADMIN_EMAILS=${{ secrets.ADMIN_EMAILS }}
 
       # 7. Print the public URL so we can click it from the Actions log.
       - name: Show URL

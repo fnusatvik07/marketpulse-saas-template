@@ -60,6 +60,14 @@ def get_current_tenant(user: dict = Depends(get_current_user)) -> dict:
         return tenant
 
 
+def get_current_admin(user: dict = Depends(get_current_user)) -> dict:
+    """Allow only emails listed in ADMIN_EMAILS."""
+    email = (user.get("email") or "").lower()
+    if email not in settings.admin_email_set:
+        raise HTTPException(status_code=403, detail="Admin access required")
+    return user
+
+
 # --- Auth plane #2: machines authenticate with an API key -------------------
 def require_api_key(
     authorization: str | None = Header(default=None),
@@ -74,23 +82,24 @@ def require_api_key(
     if not raw:
         raise HTTPException(status_code=401, detail="Missing API key")
     with db.pool.connection() as conn:
-        tenant_id = apikey_svc.verify_key(conn, raw)
-    if tenant_id is None:
+        auth = apikey_svc.verify_key(conn, raw)
+    if auth is None:
         raise HTTPException(status_code=401, detail="Invalid or revoked API key")
-    return tenant_id
+    return auth  # {"tenant_id": ..., "key_id": ...}
 
 
-def enforce_rate_limit(request: Request, tenant_id: str = Depends(require_api_key)) -> str:
+def enforce_rate_limit(request: Request, auth: dict = Depends(require_api_key)) -> str:
     """Meter every call and block once the tenant's daily quota is spent.
     Runs after require_api_key on the public API. This is what protects our
     upstream (Oxylabs/OpenAI) spend."""
+    tenant_id, key_id = auth["tenant_id"], auth["key_id"]
     with db.pool.connection() as conn:
         used = usage_svc.usage_today(conn, tenant_id)
         tenant = tenant_svc.get_by_id(conn, tenant_id)
         quota = tenant["daily_quota"]
         allowed = used < quota
-        # Log the attempt either way (success AND the blocked 429).
-        usage_svc.log_usage(conn, tenant_id, request.url.path, 200 if allowed else 429)
+        # Log the attempt either way (success AND the blocked 429), tagged with the key.
+        usage_svc.log_usage(conn, tenant_id, request.url.path, 200 if allowed else 429, key_id)
     if not allowed:
         raise HTTPException(
             status_code=429,

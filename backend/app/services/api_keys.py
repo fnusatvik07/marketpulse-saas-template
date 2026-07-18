@@ -33,11 +33,22 @@ def create_key(conn: Connection, tenant_id: str, name: str) -> dict:
 
 
 def list_keys(conn: Connection, tenant_id: str) -> list[dict]:
+    """List keys with each key's usage today (calls made with that key)."""
     with conn.cursor() as cur:
         cur.execute(
-            f"select {_META} from public.api_keys where tenant_id = %s "
-            f"order by created_at desc",
-            (tenant_id,),
+            f"""
+            select {', '.join('k.' + c for c in _META.split(', '))},
+                   coalesce(u.n, 0) as used_today
+            from public.api_keys k
+            left join (
+                select api_key_id, count(*) n from public.usage_logs
+                where tenant_id = %s and created_at >= date_trunc('day', now())
+                group by api_key_id
+            ) u on u.api_key_id = k.id
+            where k.tenant_id = %s
+            order by k.created_at desc
+            """,
+            (tenant_id, tenant_id),
         )
         return cur.fetchall()
 
@@ -52,13 +63,15 @@ def revoke_key(conn: Connection, tenant_id: str, key_id: str) -> bool:
         return cur.fetchone() is not None
 
 
-def verify_key(conn: Connection, raw: str) -> str | None:
-    """Return the tenant_id for a valid, non-revoked key (and stamp last_used_at)."""
+def verify_key(conn: Connection, raw: str) -> dict | None:
+    """Return {tenant_id, key_id} for a valid, non-revoked key (stamps last_used_at)."""
     with conn.cursor() as cur:
         cur.execute(
             "update public.api_keys set last_used_at = now() "
-            "where key_hash = %s and revoked = false returning tenant_id",
+            "where key_hash = %s and revoked = false returning tenant_id, id",
             (_hash(raw),),
         )
         row = cur.fetchone()
-        return str(row["tenant_id"]) if row else None
+        if not row:
+            return None
+        return {"tenant_id": str(row["tenant_id"]), "key_id": str(row["id"])}

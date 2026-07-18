@@ -70,16 +70,17 @@ export default function ApiKeys() {
 
       <table className="keys-table">
         <thead>
-          <tr><th>Name</th><th>Prefix</th><th>Created</th><th>Last used</th><th></th></tr>
+          <tr><th>Name</th><th>Prefix</th><th>Used today</th><th>Created</th><th>Last used</th><th></th></tr>
         </thead>
         <tbody>
           {keys.length === 0 && (
-            <tr><td colSpan="5" className="empty">No keys yet — create one above.</td></tr>
+            <tr><td colSpan="6" className="empty">No keys yet — create one above.</td></tr>
           )}
           {keys.map((k) => (
             <tr key={k.id} className={k.revoked ? 'revoked' : ''}>
               <td>{k.name}</td>
               <td><code>{k.key_prefix}…</code></td>
+              <td><span className="key-usage">{k.used_today ?? 0}</span></td>
               <td>{new Date(k.created_at).toLocaleDateString()}</td>
               <td>{k.last_used_at ? new Date(k.last_used_at).toLocaleString() : '—'}</td>
               <td>

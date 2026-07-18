@@ -26,6 +26,11 @@ async function req(path, opts = {}) {
 export const api = {
   signup: (email, password) =>
     req('/auth/signup', { method: 'POST', body: JSON.stringify({ email, password }) }),
+  me: () => req('/me'),
+  adminStats: () => req('/admin/stats'),
+  adminTenants: () => req('/admin/tenants'),
+  adminSetPlan: (id, plan) =>
+    req(`/admin/tenants/${id}/plan`, { method: 'POST', body: JSON.stringify({ plan }) }),
   tenant: () => req('/me/tenant'),
   usage: () => req('/me/usage'),
   usageSeries: () => req('/me/usage/series'),
