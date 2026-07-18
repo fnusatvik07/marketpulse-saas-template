@@ -50,7 +50,47 @@ jobs:
             SUPABASE_SERVICE_ROLE_KEY=${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
             SUPABASE_JWT_SECRET=${{ secrets.SUPABASE_JWT_SECRET }}
             POSTGRES_URI=${{ secrets.POSTGRES_URI }}
+            OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
+            OXYLABS_USERNAME=${{ secrets.OXYLABS_USERNAME }}
+            OXYLABS_PASSWORD=${{ secrets.OXYLABS_PASSWORD }}
 
       # 7. Print the public URL so we can click it from the Actions log.
       - name: Show URL
         run: echo "Deployed to ${{ steps.deploy.outputs.url }}"
+
+  # ---------------------------------------------------------------------------
+  # Frontend: build the React app (Vite) and deploy it as a second Cloud Run
+  # service (marketpulse-web). VITE_* values are baked in at build time and are
+  # all public (anon key, URLs), so they are safe in the image.
+  # ---------------------------------------------------------------------------
+  deploy-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ secrets.GCP_REGION }}-docker.pkg.dev --quiet
+      - name: Build & push frontend image
+        run: |
+          IMAGE="${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_AR_REPO }}/marketpulse-web:${{ github.sha }}"
+          docker build \
+            --build-arg VITE_API_URL="https://marketpulse-api-ksfsz3ypwa-uc.a.run.app" \
+            --build-arg VITE_SUPABASE_URL="${{ secrets.SUPABASE_URL }}" \
+            --build-arg VITE_SUPABASE_ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}" \
+            -t "$IMAGE" ./frontend
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Deploy frontend to Cloud Run
+        id: deploy_web
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: marketpulse-web
+          region: ${{ secrets.GCP_REGION }}
+          image: ${{ env.IMAGE }}
+          flags: --allow-unauthenticated
+      - name: Show frontend URL
+        run: echo "Frontend deployed to ${{ steps.deploy_web.outputs.url }}"
