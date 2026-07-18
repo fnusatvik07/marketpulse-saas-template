@@ -25,6 +25,8 @@ async function req(path, opts = {}) {
 
 export const api = {
   tenant: () => req('/me/tenant'),
+  usage: () => req('/me/usage'),
+  setPlan: (plan) => req('/me/plan', { method: 'POST', body: JSON.stringify({ plan }) }),
   listKeys: () => req('/api-keys'),
   createKey: (name) => req('/api-keys', { method: 'POST', body: JSON.stringify({ name }) }),
   revokeKey: (id) => req(`/api-keys/${id}`, { method: 'DELETE' }),

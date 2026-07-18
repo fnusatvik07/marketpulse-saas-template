@@ -94,3 +94,43 @@
 
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; color: var(--muted); }
 .panel.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+/* ---------- Developer / API page ---------- */
+.doc-panel { margin-bottom: 20px; }
+.doc-row { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--ink); margin-bottom: 12px; }
+.method { background: #16a34a; color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+.doc-label { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 6px; }
+.doc-code { font-family: 'IBM Plex Mono', monospace; font-size: 13px; background: #eef0f4; padding: 6px 10px; border-radius: 6px; display: inline-block; }
+.key-input { width: 100%; max-width: 520px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; outline: none; }
+.key-input:focus { border-color: var(--accent); }
+.curl-block, .result-block { position: relative; background: #14161c; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; max-width: 900px; }
+.curl-block pre, .result-block pre { margin: 0; color: #e7e8ec; font-family: 'IBM Plex Mono', monospace; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+.curl-block .link { position: absolute; top: 10px; right: 12px; color: #9aa0ab; }
+.result-block .doc-label { color: #9aa0ab; margin-top: 0; }
+.postman-note { margin-top: 20px; color: var(--muted); font-size: 13px; }
+.postman-note code { background: #eef0f4; padding: 2px 6px; border-radius: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+
+/* ---------- Plan / usage / upgrade ---------- */
+.plan-badge { text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 6px; }
+.plan-badge.free { background: #eef0f4; color: #4b5563; }
+.plan-badge.pro { background: #ecfdf5; color: #047857; }
+.usage-bar { margin-top: 10px; height: 8px; background: #eef0f4; border-radius: 99px; overflow: hidden; }
+.usage-bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s; }
+.usage-bar span.over { background: #dc2626; }
+
+.upsell { margin-top: 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.upsell.pro { background: #f0fdf4; border-color: #bbf7d0; }
+.upsell-title { font-weight: 600; color: var(--ink); }
+.upsell-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(15, 17, 22, 0.55); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.modal { background: #fff; border-radius: 16px; padding: 30px; width: 340px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); text-align: center; }
+.modal h3 { font-family: 'Fraunces', serif; margin: 0 0 6px; color: var(--ink); font-size: 22px; }
+.price { font-size: 40px; font-weight: 700; color: var(--ink); margin: 6px 0 14px; }
+.price span { font-size: 15px; color: var(--muted); font-weight: 400; }
+.plan-feats { list-style: none; padding: 0; margin: 0 0 18px; text-align: left; }
+.plan-feats li { padding: 6px 0 6px 24px; position: relative; color: var(--ink); font-size: 14px; }
+.plan-feats li::before { content: "✓"; position: absolute; left: 0; color: #16a34a; font-weight: 700; }
+.modal .key-input { width: 100%; margin-bottom: 14px; }
+.pay-btn { width: 100%; margin-bottom: 10px; }
+.demo-note { margin-top: 12px; font-size: 12px; color: var(--muted); }

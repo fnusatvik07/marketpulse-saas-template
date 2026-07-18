@@ -34,3 +34,13 @@ class ApiKeyOut(BaseModel):
 
 class ApiKeyCreated(ApiKeyOut):
     key: str  # the raw key, returned exactly once at creation
+
+
+class UsageOut(BaseModel):
+    used: int
+    limit: int
+    plan: str
+
+
+class PlanUpdate(BaseModel):
+    plan: str

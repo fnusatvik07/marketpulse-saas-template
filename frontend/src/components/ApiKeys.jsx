@@ -58,7 +58,11 @@ export default function ApiKeys() {
           <div className="reveal-title">Copy your key now — you won't see it again</div>
           <code className="reveal-key">{newKey.key}</code>
           <div className="reveal-actions">
-            <button className="link" onClick={() => navigator.clipboard.writeText(newKey.key)}>Copy</button>
+            <button className="link" onClick={() => navigator.clipboard.writeText(newKey.key)}>Copy key</button>
+            <button
+              className="link"
+              onClick={() => navigator.clipboard.writeText(`curl -H "X-API-Key: ${newKey.key}" ${apiBase}/v1/whoami`)}
+            >Copy curl</button>
             <button className="link" onClick={() => setNewKey(null)}>Dismiss</button>
           </div>
         </div>

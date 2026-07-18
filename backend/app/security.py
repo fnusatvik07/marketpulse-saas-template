@@ -12,12 +12,13 @@ arrives in Level 5.)
 from functools import lru_cache
 
 import jwt
-from fastapi import Depends, Header, HTTPException
+from fastapi import Depends, Header, HTTPException, Request
 
 from . import db
 from .config import settings
 from .services import api_keys as apikey_svc
 from .services import tenants as tenant_svc
+from .services import usage as usage_svc
 
 
 @lru_cache(maxsize=1)
@@ -76,4 +77,24 @@ def require_api_key(
         tenant_id = apikey_svc.verify_key(conn, raw)
     if tenant_id is None:
         raise HTTPException(status_code=401, detail="Invalid or revoked API key")
+    return tenant_id
+
+
+def enforce_rate_limit(request: Request, tenant_id: str = Depends(require_api_key)) -> str:
+    """Meter every call and block once the tenant's daily quota is spent.
+    Runs after require_api_key on the public API. This is what protects our
+    upstream (Oxylabs/OpenAI) spend."""
+    with db.pool.connection() as conn:
+        used = usage_svc.usage_today(conn, tenant_id)
+        tenant = tenant_svc.get_by_id(conn, tenant_id)
+        quota = tenant["daily_quota"]
+        allowed = used < quota
+        # Log the attempt either way (success AND the blocked 429).
+        usage_svc.log_usage(conn, tenant_id, request.url.path, 200 if allowed else 429)
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail=f"Daily limit reached ({quota}/day on the {tenant['plan']} plan). "
+            f"Upgrade your plan to continue.",
+        )
     return tenant_id

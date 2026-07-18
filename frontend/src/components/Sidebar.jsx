@@ -2,6 +2,7 @@ export default function Sidebar({ page, setPage, email, onSignOut }) {
   const items = [
     ['overview', 'Overview'],
     ['api-keys', 'API Keys'],
+    ['developer', 'API'],
   ]
   return (
     <aside className="sidebar">
