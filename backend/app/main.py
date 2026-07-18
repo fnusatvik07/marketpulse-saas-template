@@ -14,7 +14,7 @@ app = FastAPI(title="MarketPulse API")
 @app.get("/health")
 def health():
     """Liveness probe. Cloud Run (and our pipeline demo) hit this."""
-    return {"status": "ok", "version": "v1"}
+    return {"status": "ok", "version": "v2 — live from class"}
 
 
 if __name__ == "__main__":
