@@ -43,6 +43,13 @@ jobs:
           region: ${{ secrets.GCP_REGION }}
           image: ${{ env.IMAGE }}
           flags: --allow-unauthenticated
+          # Runtime env vars for the container, sourced from GitHub Secrets.
+          env_vars: |-
+            SUPABASE_URL=${{ secrets.SUPABASE_URL }}
+            SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+            SUPABASE_SERVICE_ROLE_KEY=${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+            SUPABASE_JWT_SECRET=${{ secrets.SUPABASE_JWT_SECRET }}
+            POSTGRES_URI=${{ secrets.POSTGRES_URI }}
 
       # 7. Print the public URL so we can click it from the Actions log.
       - name: Show URL

@@ -1,25 +1,36 @@
-"""MarketPulse API — Level 1 skeleton.
+"""MarketPulse API.
 
-Deliberately tiny: one /health route. The goal of this level is to prove the
-CI/CD pipeline (GitHub Actions -> Google Cloud Run) works before any real
-feature exists. Product code arrives in later levels.
+Level 1: /health only (proved the CI/CD pipeline).
+Level 3: FastAPI wired to Supabase Postgres (connection pool + tenant service).
+Level 4: Supabase-JWT auth + auto-provisioned tenants.
 """
-import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="MarketPulse API")
-
-
-@app.get("/health")
-def health():
-    """Liveness probe. Cloud Run (and our pipeline demo) hit this."""
-    return {"status": "ok", "version": "v2 — live from class"}
+from . import db
+from .routers import health, tenants
 
 
-if __name__ == "__main__":
-    # Local run: `python -m app.main`. Cloud Run injects PORT; default 8080 locally.
-    import uvicorn
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Open the DB pool on startup, close it on shutdown.
+    db.init_pool()
+    yield
+    db.close_pool()
 
-    port = int(os.environ.get("PORT", 8080))
-    uvicorn.run("app.main:app", host="0.0.0.0", port=port)
+
+app = FastAPI(title="MarketPulse API", lifespan=lifespan)
+
+# The React dashboard (a separate origin) calls this API from the browser.
+# Tighten allow_origins to your frontend URL before production.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(health.router)
+app.include_router(tenants.router)
