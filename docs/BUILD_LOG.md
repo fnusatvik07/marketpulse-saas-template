@@ -57,6 +57,22 @@ not the legacy HS256 shared secret. So we verify against the project's **JWKS** 
 `curl -H "X-API-Key: mp_live_..." <url>/v1/whoami` → returns the tenant, no login. That's
 "call our API from your own backend."
 
+## Level 6 — React dashboard  ✅
+**Prompt:** [`../prompts/04_ui_design.md`](../prompts/04_ui_design.md).
+**Base:** reused the `marketpulse` frontend (React 18 + Vite + its `styles.css` design
+system); stripped the agent screens, kept the design + API-client pattern.
+**Built (`frontend/`):** `lib/supabase.js` (Supabase client), `api.js` (attaches the user's
+JWT to every call), `App.jsx` (auth gate + nav), `components/{Login,Sidebar,Overview,ApiKeys}.jsx`,
+`saas.css`. Config via `VITE_*` env vars.
+**Verified in a real browser:** sign in as `student1@example.com` → Overview shows the tenant
+(`student1's workspace`, free, quota 100) → API Keys lists keys with last-used times → create a
+key shows it **once** with a copy button. All live against the Cloud Run backend + Supabase.
+**Run it:** `cd frontend && npm install && npm run dev` → http://localhost:3000
+**Not yet deployed** (runs locally against the cloud API). Deploy = a static build behind
+nginx on Cloud Run, or a static host — a later step.
+**Demo:** log in on screen; open devtools Network to show the `Authorization: Bearer` JWT on
+`/me/tenant` and `/api-keys`.
+
 ---
 
 ## The two auth planes (the core lesson)

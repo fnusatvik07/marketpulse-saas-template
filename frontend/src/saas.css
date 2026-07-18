@@ -1,0 +1,96 @@
+/* SaaS dashboard styles — layered on top of the base design system. */
+:root {
+  --accent: #5b6cff;
+  --ink: #14161c;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f6f7f9;
+  --sidebar-bg: #14161c;
+}
+
+.loading-screen {
+  display: flex; align-items: center; justify-content: center;
+  height: 100vh; color: var(--muted); font-family: 'Schibsted Grotesk', sans-serif;
+}
+
+/* ---------- App shell ---------- */
+.app { display: flex; min-height: 100vh; background: var(--bg); }
+
+.sidebar {
+  width: 240px; flex-shrink: 0; background: var(--sidebar-bg); color: #e7e8ec;
+  display: flex; flex-direction: column; padding: 24px 18px; gap: 24px;
+}
+.sidebar .wordmark h1 {
+  font-family: 'Fraunces', serif; font-size: 24px; margin: 0; color: #fff; font-weight: 600;
+}
+.sidebar .wordmark .tick { color: var(--accent); }
+.sidebar .wordmark .sub { color: #9aa0ab; font-size: 12px; margin-top: 2px; }
+
+.nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.nav-item {
+  text-align: left; background: transparent; border: 0; color: #c4c8d0;
+  padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px;
+  font-family: inherit;
+}
+.nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.nav-item.active { background: var(--accent); color: #fff; }
+
+.sidebar-foot { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 14px; font-size: 12px; }
+.user-email { color: #9aa0ab; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 6px; }
+
+.content { flex: 1; padding: 36px 44px; overflow-y: auto; }
+.page-title { font-family: 'Fraunces', serif; font-size: 28px; color: var(--ink); margin: 0 0 20px; }
+.hint { color: var(--muted); font-size: 13px; margin: 8px 0 24px; }
+.hint code { background: #eef0f4; padding: 2px 6px; border-radius: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+
+/* ---------- Buttons / links ---------- */
+.btn-primary {
+  background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+  padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.btn-primary:disabled { opacity: 0.6; cursor: default; }
+.link { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: 13px; font-family: inherit; padding: 0; }
+.link.danger { color: #dc2626; }
+
+/* ---------- Login ---------- */
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+.auth-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 36px; width: 360px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06); }
+.auth-card .wordmark { text-align: center; margin-bottom: 24px; }
+.auth-card .wordmark h1 { font-family: 'Fraunces', serif; font-size: 30px; margin: 0; color: var(--ink); }
+.auth-card .wordmark .tick { color: var(--accent); }
+.auth-card .wordmark .sub { color: var(--muted); font-size: 13px; }
+.auth-form { display: flex; flex-direction: column; gap: 12px; }
+.auth-form input, .keyform input {
+  padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px; font-size: 14px; font-family: inherit; outline: none;
+}
+.auth-form input:focus, .keyform input:focus { border-color: var(--accent); }
+.auth-error { color: #dc2626; font-size: 13px; }
+.auth-notice { color: #16a34a; font-size: 13px; }
+.auth-toggle { margin-top: 18px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* ---------- Stat cards ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.stat-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.stat-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-value { font-size: 22px; color: var(--ink); margin-top: 6px; font-weight: 600; }
+
+/* ---------- API keys ---------- */
+.keyform { display: flex; gap: 10px; margin-bottom: 18px; }
+.keyform input { flex: 1; max-width: 320px; }
+
+.reveal-card { background: #f0f4ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.reveal-title { font-size: 13px; color: #3730a3; font-weight: 600; margin-bottom: 10px; }
+.reveal-key { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; word-break: break-all; }
+.reveal-actions { display: flex; gap: 16px; margin-top: 10px; }
+
+.keys-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.keys-table th, .keys-table td { text-align: left; padding: 12px 16px; font-size: 13px; border-bottom: 1px solid var(--line); }
+.keys-table th { color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px; }
+.keys-table tr:last-child td { border-bottom: 0; }
+.keys-table code { font-family: 'IBM Plex Mono', monospace; }
+.keys-table tr.revoked { opacity: 0.5; }
+.keys-table .empty { color: var(--muted); text-align: center; }
+.badge { background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 2px 8px; font-size: 11px; }
+
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; color: var(--muted); }
+.panel.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }

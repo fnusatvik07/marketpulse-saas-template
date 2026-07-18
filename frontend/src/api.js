@@ -1,0 +1,31 @@
+import { supabase } from './lib/supabase'
+
+const BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+export const apiBase = BASE
+
+// Attach the logged-in user's Supabase JWT to every backend call.
+async function authHeaders() {
+  const { data } = await supabase.auth.getSession()
+  const token = data.session?.access_token
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
+
+async function req(path, opts = {}) {
+  const headers = {
+    'Content-Type': 'application/json',
+    ...(await authHeaders()),
+    ...(opts.headers || {}),
+  }
+  const res = await fetch(`${BASE}${path}`, { ...opts, headers })
+  if (res.status === 204) return null
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(body.detail || `${res.status} on ${path}`)
+  return body
+}
+
+export const api = {
+  tenant: () => req('/me/tenant'),
+  listKeys: () => req('/api-keys'),
+  createKey: (name) => req('/api-keys', { method: 'POST', body: JSON.stringify({ name }) }),
+  revokeKey: (id) => req(`/api-keys/${id}`, { method: 'DELETE' }),
+}
