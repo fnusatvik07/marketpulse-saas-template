@@ -27,9 +27,12 @@ def get_by_id(conn: Connection, tenant_id: str) -> dict | None:
 
 
 def create(conn: Connection, owner_id: str, name: str) -> dict:
+    """Idempotent + race-safe: with the owner_id unique constraint, concurrent
+    first-login requests all resolve to the SAME tenant instead of duplicating."""
     with conn.cursor() as cur:
         cur.execute(
             f"insert into public.tenants (owner_id, name) values (%s, %s) "
+            f"on conflict (owner_id) do update set name = public.tenants.name "
             f"returning {_COLUMNS}",
             (owner_id, name),
         )
