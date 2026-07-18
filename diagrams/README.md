@@ -13,3 +13,20 @@ Editable **draw.io** files (`.drawio`). Open them in:
 | 5 | `05_cicd_deploy_flow.drawio` | The **infra-first order** (repo → CLAUDE/rules → GCP secrets → prove pipeline → build features) and the deploy pipeline (push → Actions → Artifact Registry → 2 Cloud Run services). |
 
 **Teaching order:** 1 (big picture) → 5 (how we set it up, infra-first) → 2 (auth) → 3 (database) → 4 (roles). Pair each with its `concepts/*.md` file.
+
+Each `.drawio` has a matching `.png` (below) so it renders on GitHub. Edit the `.drawio`; re-export the `.png`.
+
+### 1. System architecture
+![System architecture](01_system_architecture.png)
+
+### 2. Authentication flow
+![Authentication flow](02_authentication_flow.png)
+
+### 3. Database ER
+![Database ER](03_database_er.png)
+
+### 4. Roles — admin vs customer
+![Roles](04_roles_admin_vs_customer.png)
+
+### 5. CI/CD & infra-first
+![CI/CD](05_cicd_deploy_flow.png)

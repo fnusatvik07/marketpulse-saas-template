@@ -8,7 +8,7 @@
         <mxCell id="title" value="Database Design — Supabase Postgres" style="text;html=1;fontSize=26;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="48" y="26" width="700" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="sub" value="🔒 Row-Level Security ON for every table · tenancy scoped by owner_id / tenant_id" style="text;html=1;fontSize=14;fontStyle=1;fontColor=#475569;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="sub" value="Row-Level Security ON for every table · tenancy scoped by owner_id / tenant_id" style="text;html=1;fontSize=14;fontStyle=1;fontColor=#475569;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="48" y="64" width="820" height="24" as="geometry" />
         </mxCell>
 
@@ -32,10 +32,10 @@
           <mxGeometry x="80" y="390" width="300" height="130" as="geometry" />
         </mxCell>
 
-        <mxCell id="r1" value="owns  1 : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#4C1D95;endArrow=ERmany;startArrow=ERone;strokeColor=#7C3AED;strokeWidth=2;" edge="1" parent="1" source="users" target="tenants"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r2" value="1 : many" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#064E3B;endArrow=ERmany;startArrow=ERone;strokeColor=#059669;strokeWidth=2;" edge="1" parent="1" source="tenants" target="keys"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r3" value="1 : many" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#312E81;endArrow=ERmany;startArrow=ERone;strokeColor=#4F46E5;strokeWidth=2;" edge="1" parent="1" source="tenants" target="usage"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="r4" value="1 : many (nullable)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#064E3B;endArrow=ERmany;startArrow=ERzeroToOne;strokeColor=#059669;strokeWidth=2;" edge="1" parent="1" source="keys" target="usage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r1" value="owns  1 : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#4C1D95;endArrow=block;startArrow=none;strokeColor=#7C3AED;strokeWidth=2;" edge="1" parent="1" source="users" target="tenants"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r2" value="1 : many" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#064E3B;endArrow=block;startArrow=none;strokeColor=#059669;strokeWidth=2;" edge="1" parent="1" source="tenants" target="keys"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r3" value="1 : many" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#312E81;endArrow=block;startArrow=none;strokeColor=#4F46E5;strokeWidth=2;" edge="1" parent="1" source="tenants" target="usage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r4" value="1 : many (nullable)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=13;fontStyle=1;fontColor=#064E3B;endArrow=block;startArrow=none;strokeColor=#059669;strokeWidth=2;" edge="1" parent="1" source="keys" target="usage"><mxGeometry relative="1" as="geometry" /></mxCell>
       </root>
     </mxGraphModel>
   </diagram>

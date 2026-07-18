@@ -9,7 +9,7 @@
           <mxGeometry x="48" y="24" width="760" height="40" as="geometry" />
         </mxCell>
 
-        <mxCell id="al" value="① Set up the foundation FIRST — so a broken feature can never take down the base" style="text;html=1;fontSize=15;fontStyle=1;fontColor=#334155;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="al" value="1)  Set up the foundation FIRST — so a broken feature can never take down the base" style="text;html=1;fontSize=15;fontStyle=1;fontColor=#334155;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="48" y="76" width="820" height="24" as="geometry" />
         </mxCell>
 
@@ -24,7 +24,7 @@
         <mxCell id="ae3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#4F46E5;strokeWidth=2;" edge="1" parent="1" source="a3" target="a4"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="ae4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#059669;strokeWidth=2;" edge="1" parent="1" source="a4" target="a5"><mxGeometry relative="1" as="geometry" /></mxCell>
 
-        <mxCell id="bl" value="② The pipeline — runs on every push to main  (.github/workflows/deploy.yml)" style="text;html=1;fontSize=15;fontStyle=1;fontColor=#334155;align=left;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="bl" value="2)  The pipeline — runs on every push to main  (.github/workflows/deploy.yml)" style="text;html=1;fontSize=15;fontStyle=1;fontColor=#334155;align=left;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="48" y="256" width="820" height="24" as="geometry" />
         </mxCell>
 
