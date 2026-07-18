@@ -6,6 +6,7 @@ This is what customers call from their own backend. The real extraction endpoint
 from fastapi import APIRouter, Depends
 
 from .. import db
+from ..models import ExtractRequest
 from ..security import enforce_rate_limit
 from ..services import tenants as tenant_svc
 
@@ -23,3 +24,14 @@ def whoami(tenant_id: str = Depends(enforce_rate_limit)):
         "tenant": tenant["name"] if tenant else None,
         "plan": tenant["plan"] if tenant else None,
     }
+
+
+@router.post("/extract")
+def extract(body: ExtractRequest, tenant_id: str = Depends(enforce_rate_limit)):
+    """The product: a natural-language Amazon market-research query. The agent
+    scrapes (Oxylabs, or mock fixtures) and returns an answer + structured data.
+    Key-authenticated and rate-limited like every /v1 call."""
+    # Imported lazily so the heavy LLM stack only loads when actually used.
+    from ..agent import extract as extract_svc
+
+    return extract_svc.run(body.query, body.marketplace)

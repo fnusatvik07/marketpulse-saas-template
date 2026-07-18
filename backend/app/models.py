@@ -44,3 +44,13 @@ class UsageOut(BaseModel):
 
 class PlanUpdate(BaseModel):
     plan: str
+
+
+class SignupRequest(BaseModel):
+    email: str
+    password: str
+
+
+class ExtractRequest(BaseModel):
+    query: str
+    marketplace: str = "in"
